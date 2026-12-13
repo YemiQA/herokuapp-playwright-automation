@@ -1,12 +1,12 @@
 const { test, expect } = require('@playwright/test');
-const { abTestPage } = require('../pages/abTestPage');
+const { ABTestPage } = require('../pages/ABTestPage');
 
 test.describe('A/B Test Page', () => {
     test('displays either Control or Variation 1 heading', async ({ page }) => {
-        const AbTestPage = new abTestPage(page);
-        await AbTestPage.open()
+        const abTestPage = new ABTestPage(page);
+        await abTestPage.open();
 
-        await expect(AbTestPage.heading).toHaveText(/A\/B Test (Control|Variation 1)/);
-        await expect(AbTestPage.description).toContainText('Also known as split testing.')
+        await expect(abTestPage.heading).toHaveText(/A\/B Test (Control|Variation 1)/);
+        await expect(abTestPage.description).toContainText('Also known as split testing.')
     });
 });

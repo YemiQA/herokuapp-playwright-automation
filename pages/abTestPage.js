@@ -1,4 +1,4 @@
-class abTestPage {
+class ABTestPage {
     constructor(page){
         this.page = page;
         this.heading = page.locator('//*[@id="content"]/div/h3');
@@ -9,4 +9,4 @@ class abTestPage {
         await this.page.goto('/abtest');
     }
 }
-module.exports = { abTestPage };
+module.exports = { ABTestPage };
